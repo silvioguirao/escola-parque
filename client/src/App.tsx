@@ -1,35 +1,57 @@
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import DashboardLayout from "@/components/DashboardLayout";
 import NotFound from "@/pages/NotFound";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
+import Matricula from "./pages/Matricula";
+import Contato from "./pages/Contato";
+import Noticias from "./pages/Noticias";
+import Cursos from "./pages/Cursos";
+import Galeria from "./pages/Galeria";
+import AdminDashboard from "./pages/admin/Dashboard";
+import AdminEnrollments from "./pages/admin/Enrollments";
 
 function Router() {
-  // make sure to consider if you need authentication for certain routes
   return (
     <Switch>
-      <Route path={"/"} component={Home} />
-      <Route path={"/404"} component={NotFound} />
-      {/* Final fallback route */}
+      {/* Public Routes */}
+      <Route path="/" component={Home} />
+      <Route path="/matricula" component={Matricula} />
+      <Route path="/contato" component={Contato} />
+      <Route path="/noticias" component={Noticias} />
+      <Route path="/cursos" component={Cursos} />
+      <Route path="/galeria" component={Galeria} />
+      
+      {/* Admin Routes - Wrapped in DashboardLayout */}
+      <Route path="/admin">
+        {() => (
+          <DashboardLayout>
+            <AdminDashboard />
+          </DashboardLayout>
+        )}
+      </Route>
+      <Route path="/admin/enrollments">
+        {() => (
+          <DashboardLayout>
+            <AdminEnrollments />
+          </DashboardLayout>
+        )}
+      </Route>
+
+      {/* 404 Routes */}
+      <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
     </Switch>
   );
 }
 
-// NOTE: About Theme
-// - First choose a default theme according to your design style (dark or light bg), than change color palette in index.css
-//   to keep consistent foreground/background color across components
-// - If you want to make theme switchable, pass `switchable` ThemeProvider and use `useTheme` hook
-
 function App() {
   return (
     <ErrorBoundary>
-      <ThemeProvider
-        defaultTheme="light"
-        // switchable
-      >
+      <ThemeProvider defaultTheme="light">
         <TooltipProvider>
           <Toaster />
           <Router />

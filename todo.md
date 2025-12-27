@@ -1,0 +1,81 @@
+# TODO - Escola do Parque
+
+## Infraestrutura e Configuração
+- [x] Definir schema do banco de dados (usuários, matrículas, notícias, cursos, galeria, contatos)
+- [x] Configurar sistema de upload de imagens para S3
+- [x] Implementar helpers de banco de dados em server/db.ts
+- [x] Criar routers tRPC para todas as funcionalidades
+
+## Autenticação e Controle de Acesso
+- [x] Sistema de autenticação com roles (admin/usuário)
+- [x] Proteção de rotas administrativas
+- [x] Middleware de verificação de permissões
+
+## Página Inicial Pública
+- [x] Header com logo e navegação
+- [x] Hero section com banner de matrículas
+- [x] Carrossel de unidades/campanhas
+- [x] Seção "Escolha a Escola do Parque" com cards de diferenciais
+- [x] Vídeo institucional
+- [x] Seção de certificações (Oxford Test)
+- [x] Seção de espaços criativos
+- [x] Área de parceiros
+- [x] Footer completo com links e informações
+- [x] Design responsivo e elegante
+
+## Painel Administrativo
+- [x] Layout de dashboard com sidebar
+- [x] Dashboard principal com estatísticas
+- [ ] Gestão de conteúdo da página inicial
+- [ ] Gestão de banners e carrosséis
+- [ ] Gestão de diferenciais da escola
+- [ ] Gestão de parceiros
+- [ ] Gestão de vídeos institucionais
+
+## Sistema de Matrículas
+- [x] CRUD de alunos
+- [x] Formulário de matrícula
+- [x] Listagem de matrículas pendentes
+- [x] Aprovação/rejeição de matrículas
+- [x] Visualização de dados do aluno
+
+## Sistema de Notícias e Comunicados
+- [x] CRUD de notícias
+- [ ] Editor de conteúdo rico
+- [ ] Upload de imagens para notícias
+- [x] Página pública de listagem de notícias
+- [ ] Página de detalhes da notícia
+- [x] Categorização de notícias
+
+## Sistema de Cursos
+- [x] CRUD de cursos
+- [x] Informações de grade curricular
+- [x] Descrição detalhada dos cursos
+- [x] Página pública de cursos
+- [x] Filtros por nível/modalidade
+
+## Galeria de Fotos
+- [x] CRUD de álbuns de fotos
+- [x] Upload múltiplo de imagens
+- [x] Organização por eventos
+- [x] Página pública de galeria
+- [ ] Lightbox para visualização
+
+## Sistema de Contato
+- [x] Formulário de contato público
+- [x] Armazenamento de mensagens
+- [ ] Painel admin para visualizar contatos
+- [ ] Sistema de resposta/status
+- [ ] Notificações para admin
+
+## Testes e Qualidade
+- [x] Testes unitários para procedures críticos
+- [x] Validação de formulários
+- [x] Tratamento de erros
+- [x] Estados de loading
+
+## Finalização
+- [x] Revisão geral de design
+- [x] Otimização de performance
+- [x] Verificação de responsividade
+- [ ] Criar checkpoint final
