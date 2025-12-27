@@ -173,6 +173,17 @@ export const appRouter = router({
       .mutation(async ({ input }) => {
         return db.deleteNews(input.id);
       }),
+    
+    togglePublish: adminProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ input }) => {
+        const newsItem = await db.getNewsById(input.id);
+        if (!newsItem) throw new TRPCError({ code: 'NOT_FOUND' });
+        return db.updateNews(input.id, { 
+          published: !newsItem.published,
+          publishedAt: !newsItem.published ? new Date() : null,
+        });
+      }),
   }),
 
   // ==================== COURSES ====================

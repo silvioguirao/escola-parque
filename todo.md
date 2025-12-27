@@ -78,4 +78,17 @@
 - [x] Revisão geral de design
 - [x] Otimização de performance
 - [x] Verificação de responsividade
-- [ ] Criar checkpoint final
+- [x] Criar checkpoint final
+
+
+## Integração TipTap Editor
+- [x] Instalar dependências do TipTap e extensões
+- [x] Criar componente RichTextEditor reutilizável
+- [x] Implementar página admin de criação de notícias
+- [x] Implementar página admin de edição de notícias
+- [x] Implementar página admin de listagem de notícias
+- [ ] Adicionar editor em gestão de cursos
+- [x] Adicionar renderização de HTML nas páginas públicas
+- [x] Criar página de detalhes de notícia
+- [x] Testar criação e edição de conteúdo
+- [ ] Criar checkpoint com TipTap integrado

@@ -9,10 +9,12 @@ import Home from "./pages/Home";
 import Matricula from "./pages/Matricula";
 import Contato from "./pages/Contato";
 import Noticias from "./pages/Noticias";
+import NoticiaDetalhes from "./pages/NoticiaDetalhes";
 import Cursos from "./pages/Cursos";
 import Galeria from "./pages/Galeria";
 import AdminDashboard from "./pages/admin/Dashboard";
 import AdminEnrollments from "./pages/admin/Enrollments";
+import AdminNews from "./pages/admin/News";
 
 function Router() {
   return (
@@ -22,6 +24,7 @@ function Router() {
       <Route path="/matricula" component={Matricula} />
       <Route path="/contato" component={Contato} />
       <Route path="/noticias" component={Noticias} />
+      <Route path="/noticias/:slug" component={NoticiaDetalhes} />
       <Route path="/cursos" component={Cursos} />
       <Route path="/galeria" component={Galeria} />
       
@@ -37,6 +40,13 @@ function Router() {
         {() => (
           <DashboardLayout>
             <AdminEnrollments />
+          </DashboardLayout>
+        )}
+      </Route>
+      <Route path="/admin/news">
+        {() => (
+          <DashboardLayout>
+            <AdminNews />
           </DashboardLayout>
         )}
       </Route>

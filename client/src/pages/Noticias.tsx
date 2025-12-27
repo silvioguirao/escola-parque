@@ -91,6 +91,9 @@ export default function Noticias() {
                       {item.excerpt && (
                         <p className="text-muted-foreground line-clamp-3">{item.excerpt}</p>
                       )}
+                      <span className="text-sm text-primary font-medium mt-2 inline-block">
+                        Ler mais →
+                      </span>
                     </CardContent>
                   </Card>
                 </Link>

@@ -198,6 +198,13 @@ export async function getNewsBySlug(slug: string) {
   return result[0] || null;
 }
 
+export async function getNewsById(id: number) {
+  const db = await getDb();
+  if (!db) return null;
+  const result = await db.select().from(news).where(eq(news.id, id)).limit(1);
+  return result[0] || null;
+}
+
 export async function createNews(data: InsertNews) {
   const db = await getDb();
   if (!db) throw new Error("Database not available");
