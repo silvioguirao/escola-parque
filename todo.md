@@ -91,4 +91,12 @@
 - [x] Adicionar renderização de HTML nas páginas públicas
 - [x] Criar página de detalhes de notícia
 - [x] Testar criação e edição de conteúdo
-- [ ] Criar checkpoint com TipTap integrado
+- [x] Criar checkpoint com TipTap integrado
+
+
+## Upload de Imagens para S3
+- [x] Criar procedure tRPC para upload de imagens
+- [x] Implementar componente de upload com preview
+- [x] Integrar upload no RichTextEditor
+- [x] Testar upload e renderização
+- [ ] Criar checkpoint com upload integrado

@@ -5,6 +5,7 @@ import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
 import * as db from "./db";
+import { storagePut } from "./storage";
 
 // Admin-only procedure
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
@@ -183,6 +184,24 @@ export const appRouter = router({
           published: !newsItem.published,
           publishedAt: !newsItem.published ? new Date() : null,
         });
+      }),
+  }),
+
+  // ==================== IMAGE UPLOAD ====================
+  images: router({
+    uploadForEditor: protectedProcedure
+      .input(z.object({
+        file: z.instanceof(Buffer),
+        filename: z.string(),
+        mimeType: z.string(),
+      }))
+      .mutation(async ({ input, ctx }) => {
+        const timestamp = Date.now();
+        const randomSuffix = Math.random().toString(36).substring(2, 8);
+        const fileKey = `news-images/${ctx.user.id}/${timestamp}-${randomSuffix}-${input.filename}`;
+        
+        const result = await storagePut(fileKey, input.file, input.mimeType);
+        return { url: result.url, key: result.key };
       }),
   }),
 

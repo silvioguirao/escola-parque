@@ -43,9 +43,10 @@ describe("news", () => {
     const adminCtx = createAdminContext();
     const adminCaller = appRouter.createCaller(adminCtx);
 
+    const uniqueSlug = `noticia-de-teste-${Date.now()}`;
     await adminCaller.news.create({
       title: "Notícia de Teste",
-      slug: "noticia-de-teste",
+      slug: uniqueSlug,
       excerpt: "Resumo da notícia",
       content: "<p>Conteúdo da notícia com <strong>formatação</strong> rica.</p>",
       category: "general",
@@ -54,7 +55,7 @@ describe("news", () => {
 
     // Verify news was created
     const allNews = await adminCaller.news.getAll();
-    const created = allNews.find((n) => n.slug === "noticia-de-teste");
+    const created = allNews.find((n) => n.slug === uniqueSlug);
     expect(created).toBeDefined();
     expect(created?.title).toBe("Notícia de Teste");
   });
@@ -71,10 +72,11 @@ describe("news", () => {
     const adminCtx = createAdminContext();
     const adminCaller = appRouter.createCaller(adminCtx);
 
-    // Create a news item
+    // Create a news item with unique slug
+    const uniqueSlug = `noticia-toggle-${Date.now()}`;
     await adminCaller.news.create({
       title: "Notícia para Toggle",
-      slug: "noticia-toggle",
+      slug: uniqueSlug,
       content: "<p>Conteúdo</p>",
       category: "announcement",
       published: false,
@@ -82,7 +84,7 @@ describe("news", () => {
 
     // Get the created news
     const allNews = await adminCaller.news.getAll();
-    const newsItem = allNews.find((n) => n.slug === "noticia-toggle");
+    const newsItem = allNews.find((n) => n.slug === uniqueSlug);
 
     if (newsItem) {
       // Toggle publish status
@@ -99,10 +101,11 @@ describe("news", () => {
     const adminCtx = createAdminContext();
     const adminCaller = appRouter.createCaller(adminCtx);
 
-    // Create a news item
+    // Create a news item with unique slug
+    const uniqueSlug = `noticia-original-${Date.now()}`;
     await adminCaller.news.create({
       title: "Notícia Original",
-      slug: "noticia-original",
+      slug: uniqueSlug,
       content: "<p>Conteúdo original</p>",
       category: "event",
       published: false,
@@ -110,7 +113,7 @@ describe("news", () => {
 
     // Get the created news
     const allNews = await adminCaller.news.getAll();
-    const newsItem = allNews.find((n) => n.slug === "noticia-original");
+    const newsItem = allNews.find((n) => n.slug === uniqueSlug);
 
     if (newsItem) {
       // Update the news
@@ -132,10 +135,11 @@ describe("news", () => {
     const adminCtx = createAdminContext();
     const adminCaller = appRouter.createCaller(adminCtx);
 
-    // Create a published news
+    // Create a published news with unique slug
+    const uniqueSlug = `noticia-publica-${Date.now()}`;
     await adminCaller.news.create({
       title: "Notícia Pública",
-      slug: "noticia-publica",
+      slug: uniqueSlug,
       content: "<p>Conteúdo público</p>",
       category: "achievement",
       published: true,
@@ -144,7 +148,7 @@ describe("news", () => {
     // Get by slug as public user
     const publicCtx = createPublicContext();
     const publicCaller = appRouter.createCaller(publicCtx);
-    const newsItem = await publicCaller.news.getBySlug({ slug: "noticia-publica" });
+    const newsItem = await publicCaller.news.getBySlug({ slug: uniqueSlug });
 
     expect(newsItem).toBeDefined();
     expect(newsItem?.title).toBe("Notícia Pública");

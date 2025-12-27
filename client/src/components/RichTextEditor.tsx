@@ -28,7 +28,8 @@ import {
   AlignRight,
   AlignJustify,
 } from "lucide-react";
-import { useCallback, useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
+import ImageUploadDialog from "./ImageUploadDialog";
 
 interface RichTextEditorProps {
   content: string;
@@ -98,14 +99,9 @@ export default function RichTextEditor({ content, onChange, placeholder }: RichT
     editor.chain().focus().extendMarkRange("link").setLink({ href: url }).run();
   }, [editor]);
 
-  const addImage = useCallback(() => {
+  const addImage = useCallback((url: string) => {
     if (!editor) return;
-
-    const url = window.prompt("URL da imagem");
-
-    if (url) {
-      editor.chain().focus().setImage({ src: url }).run();
-    }
+    editor.chain().focus().setImage({ src: url }).run();
   }, [editor]);
 
   if (!editor) {
@@ -277,9 +273,14 @@ export default function RichTextEditor({ content, onChange, placeholder }: RichT
         >
           <LinkIcon className="h-4 w-4" />
         </Button>
-        <Button type="button" variant="ghost" size="sm" onClick={addImage}>
-          <ImageIcon className="h-4 w-4" />
-        </Button>
+        <ImageUploadDialog
+          onImageSelect={addImage}
+          trigger={
+            <Button type="button" variant="ghost" size="sm">
+              <ImageIcon className="h-4 w-4" />
+            </Button>
+          }
+        />
 
         <div className="w-px h-6 bg-border mx-1" />
 
