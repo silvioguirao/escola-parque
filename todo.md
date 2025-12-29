@@ -99,4 +99,8 @@
 - [x] Implementar componente de upload com preview
 - [x] Integrar upload no RichTextEditor
 - [x] Testar upload e renderização
-- [ ] Criar checkpoint com upload integrado
+- [x] Criar checkpoint com upload integrado
+
+
+## Correção de Bugs
+- [x] Corrigir erro de busca de notícia por slug (retorna HTML em vez de JSON)

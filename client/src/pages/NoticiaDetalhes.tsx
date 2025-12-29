@@ -7,10 +7,14 @@ import { Calendar, ArrowLeft } from "lucide-react";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { Link, useParams } from "wouter";
+import React from "react";
 
 export default function NoticiaDetalhes() {
   const { slug } = useParams();
-  const { data: noticia, isLoading } = trpc.news.getBySlug.useQuery({ slug: slug || "" });
+  const { data: noticia, isLoading, error } = trpc.news.getBySlug.useQuery(
+    { slug: slug || "" },
+    { enabled: !!slug }
+  );
 
   const getCategoryLabel = (category: string) => {
     switch (category) {
