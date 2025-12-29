@@ -400,6 +400,12 @@ export const appRouter = router({
         return db.createContact(input);
       }),
     
+    getById: adminProcedure
+      .input(z.object({ id: z.number() }))
+      .query(async ({ input }) => {
+        return db.getContactById(input.id);
+      }),
+    
     updateStatus: adminProcedure
       .input(z.object({
         id: z.number(),

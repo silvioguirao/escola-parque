@@ -104,3 +104,11 @@
 
 ## Correção de Bugs
 - [x] Corrigir erro de busca de notícia por slug (retorna HTML em vez de JSON)
+
+
+## Gerenciamento de Contatos Admin
+- [x] Adicionar procedures tRPC para contatos (getAll, update status, add reply)
+- [x] Criar página admin de gerenciamento de contatos
+- [x] Implementar modal de resposta e atualização de status
+- [x] Testar funcionalidades
+- [ ] Criar checkpoint com gerenciamento de contatos
