@@ -21,7 +21,7 @@ import {
 } from "@/components/ui/sidebar";
 import { getLoginUrl } from "@/const";
 import { useIsMobile } from "@/hooks/useMobile";
-import { LayoutDashboard, LogOut, PanelLeft, Users, Newspaper, Mail, Settings } from "lucide-react";
+import { LayoutDashboard, LogOut, PanelLeft, Users, Newspaper, Mail, Settings, FileText } from "lucide-react";
 import { CSSProperties, useEffect, useRef, useState } from "react";
 import { useLocation } from "wouter";
 import { DashboardLayoutSkeleton } from './DashboardLayoutSkeleton';
@@ -29,10 +29,11 @@ import { Button } from "./ui/button";
 
 const menuItems = [
   { icon: LayoutDashboard, label: "Dashboard", path: "/admin" },
-  { icon: Users, label: "Matrículas", path: "/admin/enrollments" },
-  { icon: Newspaper, label: "Notícias", path: "/admin/news" },
+  { icon: Users, label: "Matriculas", path: "/admin/enrollments" },
+  { icon: Newspaper, label: "Noticias", path: "/admin/news" },
   { icon: Mail, label: "Contatos", path: "/admin/contacts" },
-  { icon: Settings, label: "Conteúdo", path: "/admin/content" },
+  { icon: FileText, label: "Boletins", path: "/admin/reports" },
+  { icon: Settings, label: "Conteudo", path: "/admin/content" },
 ];
 
 const SIDEBAR_WIDTH_KEY = "sidebar-width";

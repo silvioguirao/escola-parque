@@ -135,3 +135,15 @@
 - [x] Criar páginas do portal (dashboard, progresso, comunicados)
 - [x] Implementar procedures tRPC para dados do portal
 - [x] Testar funcionalidades do portal
+
+
+## Boletim Digital em PDF
+- [x] Implementar geração de boletim em PDF com dados de progresso
+- [x] Criar página admin para gerar boletins
+- [x] Implementar envio de boletim por email
+- [x] Testar geração e envio de boletins
+
+## Deploy no GitHub
+- [ ] Configurar repositório Git local
+- [ ] Adicionar remote do GitHub
+- [ ] Fazer push do projeto para GitHub
