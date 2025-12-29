@@ -17,6 +17,8 @@ import AdminEnrollments from "./pages/admin/Enrollments";
 import AdminNews from "./pages/admin/News";
 import AdminContacts from "./pages/admin/Contacts";
 import AdminContentManagement from "./pages/admin/ContentManagement";
+import ParentLogin from "./pages/ParentLogin";
+import ParentDashboard from "./pages/ParentDashboard";
 
 function Router() {
   return (
@@ -29,6 +31,10 @@ function Router() {
       <Route path="/noticias/:slug" component={NoticiaDetalhes} />
       <Route path="/cursos" component={Cursos} />
       <Route path="/galeria" component={Galeria} />
+      
+      {/* Parent Portal Routes */}
+      <Route path="/parent/login" component={ParentLogin} />
+      <Route path="/parent/dashboard" component={ParentDashboard} />
       
       {/* Admin Routes - Wrapped in DashboardLayout */}
       <Route path="/admin">

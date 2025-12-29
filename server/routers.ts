@@ -541,6 +541,74 @@ export const appRouter = router({
         return db.deleteVideo(input.id);
       }),
   }),
+
+  // ==================== PARENT PORTAL ====================
+  parents: router({
+    getByEmail: publicProcedure
+      .input(z.object({ email: z.string().email() }))
+      .query(async ({ input }) => {
+        return db.getParentByEmail(input.email);
+      }),
+    
+    getStudents: publicProcedure
+      .input(z.object({ parentId: z.number() }))
+      .query(async ({ input }) => {
+        return db.getStudentsByParentId(input.parentId);
+      }),
+    
+    getCommunications: publicProcedure
+      .input(z.object({ enrollmentId: z.number() }))
+      .query(async ({ input }) => {
+        return db.getParentCommunications(input.enrollmentId);
+      }),
+    
+    getUnreadCommunications: publicProcedure
+      .input(z.object({ enrollmentId: z.number() }))
+      .query(async ({ input }) => {
+        return db.getUnreadCommunications(input.enrollmentId);
+      }),
+    
+    getProgress: publicProcedure
+      .input(z.object({ enrollmentId: z.number() }))
+      .query(async ({ input }) => {
+        return db.getStudentProgress(input.enrollmentId);
+      }),
+    
+    markCommunicationAsRead: publicProcedure
+      .input(z.object({ communicationId: z.number() }))
+      .mutation(async ({ input }) => {
+        await db.markCommunicationAsRead(input.communicationId);
+        return { success: true };
+      }),
+    
+    createCommunication: adminProcedure
+      .input(z.object({
+        enrollmentId: z.number(),
+        title: z.string(),
+        content: z.string(),
+        type: z.enum(['announcement', 'alert', 'achievement', 'event', 'report']),
+        priority: z.enum(['low', 'normal', 'high']).default('normal'),
+      }))
+      .mutation(async ({ input }) => {
+        await db.createParentCommunication(input);
+        return { success: true };
+      }),
+    
+    addProgress: adminProcedure
+      .input(z.object({
+        enrollmentId: z.number(),
+        subject: z.string(),
+        grade: z.string().optional(),
+        attendance: z.number().optional(),
+        behavior: z.string().optional(),
+        notes: z.string().optional(),
+        reportedAt: z.date(),
+      }))
+      .mutation(async ({ input }) => {
+        await db.createStudentProgress(input);
+        return { success: true };
+      }),
+  }),
 });
 
 export type AppRouter = typeof appRouter;

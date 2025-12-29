@@ -127,3 +127,11 @@
 - [x] Implementar envio de confirmação de matrícula via WhatsApp
 - [x] Implementar envio de resposta a contatos via WhatsApp
 - [x] Testar integração WhatsApp
+
+
+## Portal de Pais
+- [x] Estender schema com tabelas de pais, progresso e comunicados personalizados
+- [x] Implementar autenticação multi-provider (Google, Apple, Microsoft)
+- [x] Criar páginas do portal (dashboard, progresso, comunicados)
+- [x] Implementar procedures tRPC para dados do portal
+- [x] Testar funcionalidades do portal

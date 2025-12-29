@@ -215,3 +215,74 @@ export const videos = mysqlTable("videos", {
 
 export type Video = typeof videos.$inferSelect;
 export type InsertVideo = typeof videos.$inferInsert;
+
+/**
+ * Parents/guardians for student tracking
+ */
+export const parents = mysqlTable("parents", {
+  id: int("id").autoincrement().primaryKey(),
+  email: varchar("email", { length: 320 }).notNull().unique(),
+  name: text("name").notNull(),
+  phone: varchar("phone", { length: 20 }),
+  provider: mysqlEnum("provider", ["google", "apple", "microsoft", "manus"]).notNull(),
+  providerId: varchar("providerId", { length: 255 }).notNull(),
+  profilePicture: text("profilePicture"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+  lastSignedIn: timestamp("lastSignedIn").defaultNow().notNull(),
+});
+
+export type Parent = typeof parents.$inferSelect;
+export type InsertParent = typeof parents.$inferInsert;
+
+/**
+ * Relationship between parents and students
+ */
+export const parentStudentRelations = mysqlTable("parent_student_relations", {
+  id: int("id").autoincrement().primaryKey(),
+  parentId: int("parentId").notNull(),
+  enrollmentId: int("enrollmentId").notNull(),
+  relationship: mysqlEnum("relationship", ["mother", "father", "guardian", "other"]).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type ParentStudentRelation = typeof parentStudentRelations.$inferSelect;
+export type InsertParentStudentRelation = typeof parentStudentRelations.$inferInsert;
+
+/**
+ * Student progress tracking
+ */
+export const studentProgress = mysqlTable("student_progress", {
+  id: int("id").autoincrement().primaryKey(),
+  enrollmentId: int("enrollmentId").notNull(),
+  subject: varchar("subject", { length: 100 }).notNull(),
+  grade: varchar("grade", { length: 10 }),
+  attendance: int("attendance"), // percentage
+  behavior: varchar("behavior", { length: 50 }), // excellent, good, satisfactory, needs_improvement
+  notes: text("notes"),
+  reportedAt: timestamp("reportedAt").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type StudentProgress = typeof studentProgress.$inferSelect;
+export type InsertStudentProgress = typeof studentProgress.$inferInsert;
+
+/**
+ * Personalized communications for parents
+ */
+export const parentCommunications = mysqlTable("parent_communications", {
+  id: int("id").autoincrement().primaryKey(),
+  enrollmentId: int("enrollmentId").notNull(),
+  title: varchar("title", { length: 300 }).notNull(),
+  content: text("content").notNull(),
+  type: mysqlEnum("type", ["announcement", "alert", "achievement", "event", "report"]).notNull(),
+  priority: mysqlEnum("priority", ["low", "normal", "high"]).default("normal").notNull(),
+  read: boolean("read").default(false).notNull(),
+  readAt: timestamp("readAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type ParentCommunication = typeof parentCommunications.$inferSelect;
+export type InsertParentCommunication = typeof parentCommunications.$inferInsert;

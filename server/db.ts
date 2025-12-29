@@ -23,6 +23,14 @@ import {
   InsertPartner,
   videos,
   InsertVideo,
+  parents,
+  InsertParent,
+  parentStudentRelations,
+  InsertParentStudentRelation,
+  studentProgress,
+  InsertStudentProgress,
+  parentCommunications,
+  InsertParentCommunication,
 } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
@@ -454,4 +462,120 @@ export async function deleteVideo(id: number) {
   const db = await getDb();
   if (!db) throw new Error("Database not available");
   await db.delete(videos).where(eq(videos.id, id));
+}
+
+
+// ==================== PARENT HELPERS ====================
+
+export async function getParentByEmail(email: string) {
+  const db = await getDb();
+  if (!db) return null;
+  const result = await db.select().from(parents).where(eq(parents.email, email)).limit(1);
+  return result[0] || null;
+}
+
+export async function getParentById(id: number) {
+  const db = await getDb();
+  if (!db) return null;
+  const result = await db.select().from(parents).where(eq(parents.id, id)).limit(1);
+  return result[0] || null;
+}
+
+export async function createParent(data: InsertParent) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.insert(parents).values(data);
+  return result;
+}
+
+export async function updateParent(id: number, data: Partial<InsertParent>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.update(parents).set({
+    ...data,
+    updatedAt: new Date(),
+    lastSignedIn: new Date(),
+  }).where(eq(parents.id, id));
+}
+
+export async function upsertParent(data: InsertParent) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  const existing = await getParentByEmail(data.email);
+  if (existing) {
+    await updateParent(existing.id, data);
+    return existing.id;
+  } else {
+    await db.insert(parents).values(data);
+    const created = await getParentByEmail(data.email);
+    return created?.id || 0;
+  }
+}
+
+// ==================== PARENT-STUDENT RELATION HELPERS ====================
+
+export async function getStudentsByParentId(parentId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(parentStudentRelations)
+    .where(eq(parentStudentRelations.parentId, parentId));
+}
+
+export async function createParentStudentRelation(data: InsertParentStudentRelation) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.insert(parentStudentRelations).values(data);
+}
+
+// ==================== STUDENT PROGRESS HELPERS ====================
+
+export async function getStudentProgress(enrollmentId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(studentProgress)
+    .where(eq(studentProgress.enrollmentId, enrollmentId))
+    .orderBy(desc(studentProgress.reportedAt));
+}
+
+export async function createStudentProgress(data: InsertStudentProgress) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.insert(studentProgress).values(data);
+}
+
+// ==================== PARENT COMMUNICATION HELPERS ====================
+
+export async function getParentCommunications(enrollmentId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(parentCommunications)
+    .where(eq(parentCommunications.enrollmentId, enrollmentId))
+    .orderBy(desc(parentCommunications.createdAt));
+}
+
+export async function getUnreadCommunications(enrollmentId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(parentCommunications)
+    .where(and(
+      eq(parentCommunications.enrollmentId, enrollmentId),
+      eq(parentCommunications.read, false)
+    ))
+    .orderBy(desc(parentCommunications.createdAt));
+}
+
+export async function createParentCommunication(data: InsertParentCommunication) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.insert(parentCommunications).values(data);
+}
+
+export async function markCommunicationAsRead(id: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.update(parentCommunications).set({
+    read: true,
+    readAt: new Date(),
+  }).where(eq(parentCommunications.id, id));
 }
