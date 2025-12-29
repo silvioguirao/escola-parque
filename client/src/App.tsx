@@ -16,6 +16,7 @@ import AdminDashboard from "./pages/admin/Dashboard";
 import AdminEnrollments from "./pages/admin/Enrollments";
 import AdminNews from "./pages/admin/News";
 import AdminContacts from "./pages/admin/Contacts";
+import AdminContentManagement from "./pages/admin/ContentManagement";
 
 function Router() {
   return (
@@ -55,6 +56,13 @@ function Router() {
         {() => (
           <DashboardLayout>
             <AdminContacts />
+          </DashboardLayout>
+        )}
+      </Route>
+      <Route path="/admin/content">
+        {() => (
+          <DashboardLayout>
+            <AdminContentManagement />
           </DashboardLayout>
         )}
       </Route>

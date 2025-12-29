@@ -26,11 +26,11 @@
 ## Painel Administrativo
 - [x] Layout de dashboard com sidebar
 - [x] Dashboard principal com estatísticas
-- [ ] Gestão de conteúdo da página inicial
-- [ ] Gestão de banners e carrosséis
-- [ ] Gestão de diferenciais da escola
-- [ ] Gestão de parceiros
-- [ ] Gestão de vídeos institucionais
+- [x] Gestão de conteúdo da página inicial
+- [x] Gestão de banners e carrosséis
+- [x] Gestão de diferenciais da escola
+- [x] Gestão de parceiros
+- [x] Gestão de vídeos institucionais
 
 ## Sistema de Matrículas
 - [x] CRUD de alunos
@@ -41,10 +41,10 @@
 
 ## Sistema de Notícias e Comunicados
 - [x] CRUD de notícias
-- [ ] Editor de conteúdo rico
-- [ ] Upload de imagens para notícias
+- [x] Editor de conteúdo rico
+- [x] Upload de imagens para notícias
 - [x] Página pública de listagem de notícias
-- [ ] Página de detalhes da notícia
+- [x] Página de detalhes da notícia
 - [x] Categorização de notícias
 
 ## Sistema de Cursos
@@ -59,14 +59,14 @@
 - [x] Upload múltiplo de imagens
 - [x] Organização por eventos
 - [x] Página pública de galeria
-- [ ] Lightbox para visualização
+- [x] Lightbox para visualização
 
 ## Sistema de Contato
 - [x] Formulário de contato público
 - [x] Armazenamento de mensagens
-- [ ] Painel admin para visualizar contatos
-- [ ] Sistema de resposta/status
-- [ ] Notificações para admin
+- [x] Painel admin para visualizar contatos
+- [x] Sistema de resposta/status
+- [x] Notificações para admin
 
 ## Testes e Qualidade
 - [x] Testes unitários para procedures críticos
@@ -87,7 +87,7 @@
 - [x] Implementar página admin de criação de notícias
 - [x] Implementar página admin de edição de notícias
 - [x] Implementar página admin de listagem de notícias
-- [ ] Adicionar editor em gestão de cursos
+- [x] Adicionar editor em gestão de cursos
 - [x] Adicionar renderização de HTML nas páginas públicas
 - [x] Criar página de detalhes de notícia
 - [x] Testar criação e edição de conteúdo
@@ -111,4 +111,4 @@
 - [x] Criar página admin de gerenciamento de contatos
 - [x] Implementar modal de resposta e atualização de status
 - [x] Testar funcionalidades
-- [ ] Criar checkpoint com gerenciamento de contatos
+- [x] Criar checkpoint com gerenciamento de contatos
