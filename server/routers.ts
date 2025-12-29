@@ -1,11 +1,12 @@
-import { TRPCError } from "@trpc/server";
 import { z } from "zod";
+import { TRPCError } from "@trpc/server";
 import { COOKIE_NAME } from "@shared/const";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
 import * as db from "./db";
 import { storagePut } from "./storage";
+import { sendEnrollmentConfirmation, sendContactResponse, isWhatsAppConfigured } from "./whatsapp";
 
 // Admin-only procedure
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
@@ -372,9 +373,24 @@ export const appRouter = router({
         id: z.number(),
         status: z.enum(['pending', 'approved', 'rejected']),
         notes: z.string().optional(),
+        sendWhatsApp: z.boolean().optional(),
       }))
       .mutation(async ({ input, ctx }) => {
-        return db.updateEnrollmentStatus(input.id, input.status, ctx.user.id, input.notes);
+        await db.updateEnrollmentStatus(input.id, input.status, ctx.user.id, input.notes);
+        
+        // Enviar confirmação via WhatsApp se aprovado e configurado
+        if (input.status === 'approved' && input.sendWhatsApp && isWhatsAppConfigured()) {
+          const enrollment = await db.getEnrollmentById(input.id);
+          if (enrollment) {
+            await sendEnrollmentConfirmation(
+              enrollment.parentPhone,
+              enrollment.studentName,
+              enrollment.level
+            );
+          }
+        }
+        
+        return { success: true };
       }),
   }),
 
@@ -411,9 +427,24 @@ export const appRouter = router({
         id: z.number(),
         status: z.enum(['new', 'read', 'replied']),
         notes: z.string().optional(),
+        sendWhatsApp: z.boolean().optional(),
       }))
       .mutation(async ({ input }) => {
-        return db.updateContactStatus(input.id, input.status, input.notes);
+        await db.updateContactStatus(input.id, input.status, input.notes);
+        
+        // Enviar resposta via WhatsApp se respondido e configurado
+        if (input.status === 'replied' && input.sendWhatsApp && isWhatsAppConfigured()) {
+          const contact = await db.getContactById(input.id);
+          if (contact && contact.phone) {
+            await sendContactResponse(
+              contact.phone,
+              contact.name,
+              input.notes || 'Obrigado por entrar em contato conosco!'
+            );
+          }
+        }
+        
+        return { success: true };
       }),
   }),
 

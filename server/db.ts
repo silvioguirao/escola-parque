@@ -341,6 +341,13 @@ export async function createEnrollment(data: InsertEnrollment) {
   await db.insert(enrollments).values(data);
 }
 
+export async function getEnrollmentById(id: number) {
+  const db = await getDb();
+  if (!db) return null;
+  const result = await db.select().from(enrollments).where(eq(enrollments.id, id)).limit(1);
+  return result.length > 0 ? result[0] : null;
+}
+
 export async function updateEnrollmentStatus(id: number, status: 'pending' | 'approved' | 'rejected', reviewedBy: number, notes?: string) {
   const db = await getDb();
   if (!db) throw new Error("Database not available");

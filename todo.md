@@ -112,3 +112,18 @@
 - [x] Implementar modal de resposta e atualização de status
 - [x] Testar funcionalidades
 - [x] Criar checkpoint com gerenciamento de contatos
+
+
+## Agendamento de Notícias
+- [x] Adicionar campo publishedAt no schema de notícias
+- [x] Criar procedure para agendar publicação de notícias
+- [x] Implementar job para publicar notícias agendadas
+- [x] Adicionar campo de data/hora no editor de notícias
+- [x] Testar agendamento de notícias
+
+## Integração WhatsApp
+- [x] Configurar credenciais da API WhatsApp
+- [x] Criar procedure para enviar mensagens WhatsApp
+- [x] Implementar envio de confirmação de matrícula via WhatsApp
+- [x] Implementar envio de resposta a contatos via WhatsApp
+- [x] Testar integração WhatsApp

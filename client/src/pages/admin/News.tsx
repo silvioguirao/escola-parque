@@ -30,7 +30,7 @@ import { Badge } from "@/components/ui/badge";
 import { trpc } from "@/lib/trpc";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import { Edit, Plus, Trash2, Eye, EyeOff } from "lucide-react";
+import { Edit, Plus, Trash2, Eye, EyeOff, Calendar } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -50,6 +50,7 @@ export default function AdminNews() {
     category: "general" as "general" | "announcement" | "event" | "achievement",
     coverImageUrl: "",
     published: false,
+    publishedAt: "",
   });
 
   const createNews = trpc.news.create.useMutation({
@@ -109,6 +110,7 @@ export default function AdminNews() {
       category: "general",
       coverImageUrl: "",
       published: false,
+      publishedAt: "",
     });
   };
 
@@ -122,6 +124,7 @@ export default function AdminNews() {
       category: item.category,
       coverImageUrl: item.coverImageUrl || "",
       published: item.published,
+      publishedAt: item.publishedAt ? new Date(item.publishedAt).toISOString().slice(0, 16) : "",
     });
   };
 
@@ -133,18 +136,30 @@ export default function AdminNews() {
       return;
     }
 
+    const publishedAt = formData.publishedAt ? new Date(formData.publishedAt) : undefined;
+
     if (editingNews) {
       updateNews.mutate({
         id: editingNews.id,
-        ...formData,
-        coverImageUrl: formData.coverImageUrl || undefined,
+        title: formData.title,
+        slug: formData.slug,
         excerpt: formData.excerpt || undefined,
+        content: formData.content,
+        category: formData.category,
+        coverImageUrl: formData.coverImageUrl || undefined,
+        published: formData.published,
+        publishedAt,
       });
     } else {
       createNews.mutate({
-        ...formData,
-        coverImageUrl: formData.coverImageUrl || undefined,
+        title: formData.title,
+        slug: formData.slug,
         excerpt: formData.excerpt || undefined,
+        content: formData.content,
+        category: formData.category,
+        coverImageUrl: formData.coverImageUrl || undefined,
+        published: formData.published,
+        publishedAt,
       });
     }
   };
@@ -181,7 +196,7 @@ export default function AdminNews() {
       <div className="flex justify-between items-center mb-6">
         <div>
           <h1 className="text-3xl font-bold text-foreground">Gerenciar Notícias</h1>
-          <p className="text-muted-foreground">Crie e edite notícias e comunicados</p>
+          <p className="text-muted-foreground">Crie, edite e agende notícias e comunicados</p>
         </div>
 
         <Dialog
@@ -291,17 +306,33 @@ export default function AdminNews() {
                 />
               </div>
 
-              <div className="flex items-center gap-2">
-                <input
-                  type="checkbox"
-                  id="published"
-                  checked={formData.published}
-                  onChange={(e) => setFormData({ ...formData, published: e.target.checked })}
-                  className="rounded"
-                />
-                <Label htmlFor="published" className="cursor-pointer">
-                  Publicar imediatamente
-                </Label>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="flex items-center gap-2">
+                  <input
+                    type="checkbox"
+                    id="published"
+                    checked={formData.published}
+                    onChange={(e) => setFormData({ ...formData, published: e.target.checked })}
+                    className="rounded"
+                  />
+                  <Label htmlFor="published" className="cursor-pointer">
+                    Publicar imediatamente
+                  </Label>
+                </div>
+
+                <div>
+                  <Label htmlFor="publishedAt" className="flex items-center gap-2">
+                    <Calendar className="w-4 h-4" />
+                    Agendar publicação
+                  </Label>
+                  <Input
+                    id="publishedAt"
+                    type="datetime-local"
+                    value={formData.publishedAt}
+                    onChange={(e) => setFormData({ ...formData, publishedAt: e.target.value })}
+                    disabled={formData.published}
+                  />
+                </div>
               </div>
 
               <div className="flex gap-3">
@@ -339,40 +370,40 @@ export default function AdminNews() {
             <CardTitle>Todas as Notícias ({news.length})</CardTitle>
           </CardHeader>
           <CardContent>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Título</TableHead>
-                  <TableHead>Categoria</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead>Data</TableHead>
-                  <TableHead className="text-right">Ações</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {news.map((item) => (
-                  <TableRow key={item.id}>
-                    <TableCell className="font-medium">{item.title}</TableCell>
-                    <TableCell>
-                      <Badge variant="outline">{getCategoryLabel(item.category)}</Badge>
-                    </TableCell>
-                    <TableCell>
-                      {item.published ? (
-                        <Badge className="bg-green-100 text-green-800">Publicado</Badge>
-                      ) : (
-                        <Badge variant="secondary">Rascunho</Badge>
-                      )}
-                    </TableCell>
-                    <TableCell>
-                      {item.createdAt &&
-                        format(new Date(item.createdAt), "dd/MM/yyyy", { locale: ptBR })}
-                    </TableCell>
-                    <TableCell className="text-right">
-                      <div className="flex gap-2 justify-end">
+            <div className="overflow-x-auto">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Título</TableHead>
+                    <TableHead>Categoria</TableHead>
+                    <TableHead>Status</TableHead>
+                    <TableHead>Data de Publicação</TableHead>
+                    <TableHead>Ações</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {news.map((item) => (
+                    <TableRow key={item.id}>
+                      <TableCell className="font-medium">{item.title}</TableCell>
+                      <TableCell>
+                        <Badge variant="outline">{getCategoryLabel(item.category)}</Badge>
+                      </TableCell>
+                      <TableCell>
+                        <Badge variant={item.published ? "default" : "secondary"}>
+                          {item.published ? "Publicada" : "Rascunho"}
+                        </Badge>
+                      </TableCell>
+                      <TableCell>
+                        {item.publishedAt
+                          ? format(new Date(item.publishedAt), "dd/MM/yyyy HH:mm", { locale: ptBR })
+                          : "-"}
+                      </TableCell>
+                      <TableCell className="flex gap-2">
                         <Button
                           variant="ghost"
                           size="sm"
                           onClick={() => togglePublish.mutate({ id: item.id })}
+                          title={item.published ? "Despublicar" : "Publicar"}
                         >
                           {item.published ? (
                             <EyeOff className="h-4 w-4" />
@@ -380,33 +411,32 @@ export default function AdminNews() {
                             <Eye className="h-4 w-4" />
                           )}
                         </Button>
-                        <Button variant="ghost" size="sm" onClick={() => handleEdit(item)}>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => handleEdit(item)}
+                        >
                           <Edit className="h-4 w-4" />
                         </Button>
                         <Button
                           variant="ghost"
                           size="sm"
                           onClick={() => handleDelete(item.id)}
-                          className="text-destructive"
                         >
                           <Trash2 className="h-4 w-4" />
                         </Button>
-                      </div>
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
           </CardContent>
         </Card>
       ) : (
         <Card>
-          <CardContent className="p-12 text-center">
-            <p className="text-muted-foreground mb-4">Nenhuma notícia cadastrada</p>
-            <Button onClick={() => setIsCreateOpen(true)} className="gap-2">
-              <Plus className="h-4 w-4" />
-              Criar Primeira Notícia
-            </Button>
+          <CardContent className="flex items-center justify-center h-64">
+            <p className="text-muted-foreground">Nenhuma notícia criada ainda</p>
           </CardContent>
         </Card>
       )}
